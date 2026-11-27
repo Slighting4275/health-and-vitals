@@ -1,0 +1,27 @@
+# Reverse-engineering / build artifacts
+apk/
+apktool_out/
+apktool_smali/
+extracted_lib/
+desktop/
+decoded_*.json
+decoded_*.yaml
+
+# Android bridge build outputs & local debug keystore
+android_bridge/bin/
+android_bridge/build/
+android_bridge/*.apk
+android_bridge/*.apk.idsig
+android_bridge/*.keystore
+android_bridge/src/org/healthvitals/bridge/R.java
+
+# Python / test / tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+.bug-check/
+health-vitals/chart-render/
