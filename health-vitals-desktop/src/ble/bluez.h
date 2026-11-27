@@ -55,20 +55,20 @@ public:
     void setPowered(bool on);
 
     ManagedObjects managedObjects();
-    QString devicePath(const QString &mac);
+    virtual QString devicePath(const QString &mac);
     QVariantMap deviceProperties(const QString &mac);
-    bool isBonded(const QString &mac);
-    void setTrusted(const QString &mac, bool trusted);
+    virtual bool isBonded(const QString &mac);
+    virtual void setTrusted(const QString &mac, bool trusted);
     void removeDevice(const QString &mac);
     // Characteristic object path for a UUID under a device, or empty.
     QString characteristicPath(const QString &devicePath, const QString &uuid);
 
     // Discovery (LE only). deviceSeen fires for every advertisement update.
-    void startDiscovery();
-    void stopDiscovery();
+    virtual void startDiscovery();
+    virtual void stopDiscovery();
 
     // Pairs with the DisplayYesNo agent. The callback gets (ok, message).
-    void pair(const QString &mac, std::function<void(bool, QString)> done);
+    virtual void pair(const QString &mac, std::function<void(bool, QString)> done);
 
 signals:
     void deviceSeen(const hv::ble::SeenDevice &device);

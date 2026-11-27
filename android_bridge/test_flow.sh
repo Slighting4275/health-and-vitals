@@ -19,15 +19,14 @@ echo "==> Cold-stop USB bridge smoke test"
 adb logcat -c
 adb shell am force-stop org.healthvitals.bridge
 adb forward --remove-all
-PYTHONPATH="$ROOT_DIR/python-desktop" python3 -c "
-import urllib.request
-from health_vitals.google_health_sync import ensure_health_connect_bridge
-ok, url = ensure_health_connect_bridge()
-print('ensure_health_connect_bridge:', ok, url)
-assert ok and url == 'http://127.0.0.1:8989', f'Unexpected bridge result: {(ok, url)}'
-with urllib.request.urlopen(url + '/', timeout=3) as r:
-    print('GET /:', r.read().decode())
-with urllib.request.urlopen(url + '/glucose', timeout=3) as r:
-    print('GET /glucose:', r.read().decode()[:200])
-"
+adb forward tcp:8989 tcp:8989
+adb shell am start-foreground-service -n org.healthvitals.bridge/.BridgeService
+for _ in 1 2 3 4 5; do
+    if curl -fsS --max-time 2 http://127.0.0.1:8989/ >/dev/null 2>&1; then
+        break
+    fi
+    sleep 0.5
+done
+echo "GET /: $(curl -fsS --max-time 3 http://127.0.0.1:8989/)"
+echo "GET /glucose: $(curl -fsS --max-time 3 http://127.0.0.1:8989/glucose | head -c 200)"
 adb logcat -d | grep -iE "FATAL EXCEPTION|ForegroundServiceStartNotAllowed" && exit 1 || echo "Zero crashes in logcat"

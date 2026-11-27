@@ -65,9 +65,12 @@ signals:
     void syncFinished(int sent, int failed, const QString &summary);
     void signInFinished(bool ok, const QString &message);
 
+protected:
+    // The two outside contacts of bridge discovery; tests replace them.
+    virtual void runAdb(const QStringList &args, int timeoutMs, std::function<void(int code, QString out)> done);
+    virtual void httpProbe(const QString &url, std::function<void(bool)> done);
+
 private:
-    void runAdb(const QStringList &args, int timeoutMs, std::function<void(int code, QString out)> done);
-    void httpProbe(const QString &url, std::function<void(bool)> done);
     void sendNext();
     void sendToBridge(const Reading &r);
     void sendToFit(const Reading &r);

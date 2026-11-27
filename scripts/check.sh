@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Repository gate: Python client, C++ client (host Qt and Fil-C), Android bridge.
+# Repository gate: C++ client (host Qt and Fil-C) and Android bridge.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 JOBS="${JOBS:-5}"
 FILC_PREFIX="${HV_FILC_PREFIX:-/opt/qt6-filc}"
-FILC_TOOLCHAIN="${HV_FILC_TOOLCHAIN:-$HOME/src/qt6-filc/scripts/filc-toolchain.cmake}"
-
-echo "==> Ruff lint (python-desktop)"
-(cd "$ROOT_DIR/python-desktop" && ruff check health_vitals tests)
-
-echo "==> Pytest (python-desktop)"
-(cd "$ROOT_DIR/python-desktop" && pytest -q)
+if [[ -n "${HV_FILC_TOOLCHAIN:-}" ]]; then
+    FILC_TOOLCHAIN="$HV_FILC_TOOLCHAIN"
+elif [[ -f "$HOME/src/qt6-filc/scripts/filc-toolchain.cmake" ]]; then
+    FILC_TOOLCHAIN="$HOME/src/qt6-filc/scripts/filc-toolchain.cmake"
+else
+    FILC_TOOLCHAIN="$HOME/src/hv-filc/scripts/filc-toolchain.cmake"
+fi
 
 echo "==> C++ client: build and test with the host Qt"
 cmake -S "$ROOT_DIR/health-vitals-desktop" -B "$ROOT_DIR/health-vitals-desktop/build-host" -G Ninja \

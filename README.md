@@ -6,10 +6,9 @@ A personal health tracker for Linux. It records blood pressure, blood glucose an
 
 | Folder | What it is |
 |---|---|
-| `health-vitals-desktop/` | The desktop app, in C++ and Qt 6. Release builds are compiled with [Fil-C](https://fil-c.org), a memory-safe C/C++ compiler, against a Qt that is also built with Fil-C (see the `qt6-filc` repository). |
-| `python-desktop/` | The earlier Python (PySide6) version of the desktop app. It reads the same database. |
+| `health-vitals-desktop/` | The desktop app, in C++20 and Qt 6. Release builds are compiled with [Fil-C](https://fil-c.org), a memory-safe C/C++ compiler, against a Qt that is also built with Fil-C (see the `qt6-filc` repository). |
 | `android_bridge/` | **Health & Vitals Bridge**, an Android foreground service that writes readings into Health Connect over USB (adb) or Wi-Fi (port 8989). |
-| `scripts/check.sh` | The gate: Python lint and tests, C++ build and tests with the host Qt and with Fil-C, and the Android build. |
+| `scripts/check.sh` | The gate: C++ build and tests with the host Qt and with Fil-C, and the Android build. |
 
 ## Using the desktop app
 

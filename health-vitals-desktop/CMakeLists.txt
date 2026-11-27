@@ -85,7 +85,7 @@ install(FILES assets/health_vitals_icon.png DESTINATION ${CMAKE_INSTALL_DATADIR}
 if(HV_BUILD_TESTS)
     enable_testing()
     find_package(Qt6 REQUIRED COMPONENTS Test)
-    foreach(name vitals codec database reminders theme sync)
+    foreach(name vitals codec database reminders theme sync bluetooth healthsync gui)
         add_executable(test_${name} tests/test_${name}.cpp)
         target_link_libraries(test_${name} PRIVATE hv_ui Qt6::Test)
         if(HV_QT_CORE_TYPE STREQUAL "STATIC_LIBRARY")

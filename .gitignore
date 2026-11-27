@@ -6,16 +6,8 @@ android_bridge/*.apk.idsig
 android_bridge/*.keystore
 android_bridge/src/org/healthvitals/bridge/R.java
 
-# Python / test / tool caches
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-.hypothesis/
-.coverage
+# Build and tool outputs
 .bug-check/
-python-desktop/chart-render/
 health-vitals-desktop/build*/
 health-vitals-desktop/*.log
 health-vitals-desktop/compile_commands.json
