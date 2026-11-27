@@ -48,7 +48,7 @@ public class HealthBridgeServer {
         isRunning = true;
         executor.execute(this::runTcpServer);
         executor.execute(this::runBluetoothServer);
-        Log.i(TAG, "Google Health Direct Bridge servers started.");
+        Log.i(TAG, "Health & Vitals Bridge servers started.");
     }
 
     public synchronized void stop() {
@@ -59,7 +59,7 @@ public class HealthBridgeServer {
         try {
             if (btServerSocket != null) btServerSocket.close();
         } catch (Exception ignored) {}
-        Log.i(TAG, "Google Health Direct Bridge servers stopped.");
+        Log.i(TAG, "Health & Vitals Bridge servers stopped.");
     }
 
     private void runTcpServer() {

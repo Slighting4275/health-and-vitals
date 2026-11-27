@@ -45,7 +45,7 @@ public class MainActivity extends Activity {
                 "Wi-Fi LAN: http://" + ip + ":8989/sync\n" +
                 "USB (ADB forward): http://127.0.0.1:8989/sync\n" +
                 "Bluetooth: SPP RFCOMM (GoogleHealthBridge)\n\n" +
-                "No Health & Vitals Android app required.\n" +
+                "No other Android app required.\n" +
                 "All incoming readings write directly into Android Health Connect.");
 
         permButton.setOnClickListener(v -> {

@@ -24,4 +24,7 @@ __pycache__/
 .hypothesis/
 .coverage
 .bug-check/
-health-vitals/chart-render/
+python-desktop/chart-render/
+health-vitals-desktop/build*/
+health-vitals-desktop/*.log
+health-vitals-desktop/compile_commands.json

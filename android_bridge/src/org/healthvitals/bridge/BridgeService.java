@@ -21,7 +21,7 @@ public class BridgeService extends Service {
         super.onCreate();
         createNotificationChannel();
         Notification notification = new Notification.Builder(this, CHANNEL_ID)
-                .setContentTitle("Google Health Direct Bridge")
+                .setContentTitle("Health & Vitals Bridge")
                 .setContentText("Listening on Wi-Fi/LAN port 8989 and Bluetooth RFCOMM")
                 .setSmallIcon(android.R.drawable.ic_dialog_info)
                 .setOngoing(true)

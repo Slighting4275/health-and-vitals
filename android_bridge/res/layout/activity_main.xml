@@ -10,7 +10,7 @@
         android:id="@+id/titleText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Google Health Direct Bridge"
+        android:text="Health &amp; Vitals Bridge"
         android:textSize="22sp"
         android:textStyle="bold"
         android:paddingBottom="16dp" />

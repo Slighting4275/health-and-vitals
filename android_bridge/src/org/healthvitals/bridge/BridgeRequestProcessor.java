@@ -36,7 +36,7 @@ public class BridgeRequestProcessor {
         JSONObject res = new JSONObject();
         try {
             res.put("status", "ok");
-            res.put("service", "Google Health Direct Bridge");
+            res.put("service", "Health & Vitals Bridge");
             res.put("port", port);
             res.put("health_connect_ready", store.isAvailable());
         } catch (Exception ignored) {}

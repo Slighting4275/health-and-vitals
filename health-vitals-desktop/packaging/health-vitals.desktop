@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Health & Vitals
+GenericName=Health Tracker
+Comment=Track blood pressure, glucose and other vitals; sync Bluetooth meters
+Exec=health-vitals
+Icon=health-vitals
+Terminal=false
+Categories=Utility;MedicalSoftware;Qt;
+Keywords=blood pressure;glucose;diabetes;vitals;omron;contour;
+StartupWMClass=health-vitals

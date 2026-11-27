@@ -31,7 +31,7 @@
     <uses-permission android:name="android.permission.health.READ_BLOOD_GLUCOSE" />
 
     <application
-        android:label="Google Health Direct Bridge"
+        android:label="Health &amp; Vitals Bridge"
         android:theme="@android:style/Theme.DeviceDefault">
 
         <service

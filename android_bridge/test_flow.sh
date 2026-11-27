@@ -19,7 +19,7 @@ echo "==> Cold-stop USB bridge smoke test"
 adb logcat -c
 adb shell am force-stop org.healthvitals.bridge
 adb forward --remove-all
-PYTHONPATH="$ROOT_DIR/health-vitals" python3 -c "
+PYTHONPATH="$ROOT_DIR/python-desktop" python3 -c "
 import urllib.request
 from health_vitals.google_health_sync import ensure_health_connect_bridge
 ok, url = ensure_health_connect_bridge()
