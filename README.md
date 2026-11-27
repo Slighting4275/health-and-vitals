@@ -1,11 +1,11 @@
 # Health & Vitals
 
-Personal biometrics desktop application for Linux (`PySide6`) with Bluetooth LE meter sync (Omron BP7350, Ascensia Contour Next GEN, and standard GATT monitors) and a companion Android Health Connect USB/LAN bridge (`org.healthvitals.bridge`).
+Personal biometrics desktop application for Linux (`PySide6`) with Bluetooth LE meter sync (Omron BP7350, Ascensia Contour Next GEN, and standard GATT monitors) and a companion Android Health Connect USB/LAN bridge (**Health & Vitals Bridge**).
 
 ## Structure
 
-- `health-vitals/` — Linux desktop client (`PySide6`, SQLite, BLE sync, Google Health Connect / Google Fit sync).
-- `android_bridge/` — Android foreground-service bridge APK that writes readings directly into Android Health Connect over USB ADB or LAN (`:8989`).
+- **Health & Vitals Desktop** — Linux desktop client (`PySide6`, SQLite, BLE sync, Google Health Connect / Google Fit sync).
+- **Health & Vitals Android Bridge** (`android_bridge/`) — Android foreground-service bridge APK that writes readings directly into Android Health Connect over USB ADB or LAN (`:8989`).
 - `scripts/check.sh` — Runs `ruff check`, `pytest`, and `android_bridge/build_apk.sh`.
 
 ## Development & Verification
