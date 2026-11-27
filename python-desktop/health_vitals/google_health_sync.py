@@ -182,11 +182,6 @@ class GoogleHealthConfig:
             config_dir = Path.home() / ".config" / "health-vitals"
             config_dir.mkdir(parents=True, exist_ok=True)
             self.config_path = config_dir / "google_health.json"
-            # Copy settings saved under the old app name once; the original stays.
-            legacy = Path.home() / ".config" / "health-vitals" / "google_health.json"
-            if not self.config_path.exists() and legacy.is_file():
-                shutil.copy2(legacy, self.config_path)
-                self.config_path.chmod(0o600)
         else:
             self.config_path = config_path
 

@@ -23,7 +23,7 @@ Blood pressure categories follow the AHA/ACC guideline. Glucose targets follow t
 
 ## Data
 
-The database lives at `~/.local/share/health-vitals/health_vitals.db` and sync settings at `~/.config/health-vitals/`. On first start, data from the older `health-vitals` folders is copied over; the originals are not removed.
+The database lives at `~/.local/share/health-vitals/health_vitals.db` and sync settings at `~/.config/health-vitals/`.
 
 ## Building
 

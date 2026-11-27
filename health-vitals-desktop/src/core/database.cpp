@@ -84,12 +84,7 @@ QString Database::defaultPath()
 
 Database::Database(const QString &path)
 {
-    if (path.isEmpty()) {
-        paths::migrateLegacyFiles();
-        m_path = defaultPath();
-    } else {
-        m_path = path;
-    }
+    m_path = path.isEmpty() ? defaultPath() : path;
     if (m_path != u":memory:")
         QDir().mkpath(QFileInfo(m_path).absolutePath());
 

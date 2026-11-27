@@ -2,7 +2,6 @@
 
 import csv
 import json
-import shutil
 import sqlite3
 from collections.abc import Generator
 from contextlib import contextmanager
@@ -19,12 +18,7 @@ class DatabaseManager:
         if db_path is None:
             data_dir = Path.home() / ".local" / "share" / "health-vitals"
             data_dir.mkdir(parents=True, exist_ok=True)
-            new_db = data_dir / "health_vitals.db"
-            # Previous versions stored data under the old app name; copy it once, keep the original.
-            legacy_db = Path.home() / ".local" / "share" / "health-vitals" / "health_vitals.db"
-            if not new_db.exists() and legacy_db.is_file() and legacy_db.stat().st_size > 0:
-                shutil.copy2(legacy_db, new_db)
-            self.db_path = str(new_db)
+            self.db_path = str(data_dir / "health_vitals.db")
         else:
             self.db_path = str(db_path)
 

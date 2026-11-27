@@ -196,36 +196,7 @@ class SettingsView(QWidget):
 
         layout.addWidget(gh_frame)
 
-        # 3. Original vendor cloud portal (third-party website)
-        cloud_frame, cf_layout = self._create_card(
-            "Original Vendor Cloud Portal", "Third-party web portal (example.invalid)"
-        )
-
-        c_info = QLabel(
-            "Health & Vitals can open the original meter vendor's web portal (<b>https://example.invalid</b>).<br/>"
-            "You can synchronize biometric readings, access physician portals, "
-            "and view multi-device historical reports."
-        )
-        c_info.setStyleSheet("color: #B0BEC5; font-size: 13px; line-height: 1.4;")
-        cf_layout.addWidget(c_info)
-
-        c_btns = QHBoxLayout()
-        open_portal_btn = QPushButton("Open Vendor Web Portal")
-        open_portal_btn.setStyleSheet("""
-            QPushButton {
-                background-color: #0288D1; color: white; border: none;
-                border-radius: 6px; padding: 8px 16px; font-size: 13px; font-weight: bold;
-            }
-            QPushButton:hover { background-color: #0277BD; }
-        """)
-        open_portal_btn.clicked.connect(self._open_vendor_portal)
-        c_btns.addWidget(open_portal_btn)
-        c_btns.addStretch()
-        cf_layout.addLayout(c_btns)
-
-        layout.addWidget(cloud_frame)
-
-        # 4. Database & Storage Card
+        # 3. Database & Storage Card
         db_frame, db_layout = self._create_card(
             "Local Storage & Privacy", "Full offline local database storage on your Linux system"
         )
@@ -465,10 +436,6 @@ class SettingsView(QWidget):
         self._active_sync_progress.close()
         self._active_sync_progress = None
         QMessageBox.warning(self, "Google Health Sync Error", err_msg)
-
-    def _open_vendor_portal(self):
-        if not QDesktopServices.openUrl(QUrl("https://example.invalid")):
-            QMessageBox.warning(self, "Error", "Could not launch system web browser.")
 
     def _backup_db(self):
         dest, _ = QFileDialog.getSaveFileName(

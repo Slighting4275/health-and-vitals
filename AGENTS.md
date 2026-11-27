@@ -5,8 +5,6 @@ Active source lives in three directories:
 - `python-desktop/` — the earlier PySide6 client (`pytest -q`, `ruff check`). Kept working; same database.
 - `android_bridge/` — Android Health Connect bridge APK, package `org.healthvitals.bridge` (`android_bridge/build_apk.sh`; live USB check: `android_bridge/test_flow.sh`).
 
-Ignore `apk/`, `apktool_out/`, `apktool_smali/`, `extracted_lib/`, `desktop/`, and `decoded_*` unless explicitly doing APK reverse-engineering.
-
 - **Checks:** run `./scripts/check.sh` before committing. It builds and tests the C++ app with both the host Qt and Fil-C.
 - **Visual check:** `health-vitals --database COPY.db --screenshot DIR [--theme light|dark] [--size WxH]` renders every page to PNG. Use a copy of the database, never the live one.
 - **UI rules:** colours, spacing and type sizes come only from `src/ui/theme.*`; widgets pick a style with `Theme::setRole`. Status is always glyph + text, never colour alone. `tests/test_theme.cpp` enforces 4.5:1 contrast.

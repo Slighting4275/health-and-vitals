@@ -400,8 +400,6 @@ def test_assets_dir_finds_project_icons():
     assert (root / "history_glucose.png").is_file()
     assert (root / "health_vitals_icon.png").is_file()
     assert (root / "health_vitals_logo.png").is_file()
-    assert not (root / "Health & VitalsIcon.png").exists()
-    assert not (root / "Health & Vitals_logo.png").exists()
     assert not (root / "AppIcon_sidemenu.png").exists()
     assert (root / "icon_bell.png").is_file()
     package_icon = Path(health_vitals.__file__).resolve().parent / "assets" / "history_glucose.png"

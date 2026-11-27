@@ -1,12 +1,3 @@
-# Reverse-engineering / build artifacts
-apk/
-apktool_out/
-apktool_smali/
-extracted_lib/
-desktop/
-decoded_*.json
-decoded_*.yaml
-
 # Android bridge build outputs & local debug keystore
 android_bridge/bin/
 android_bridge/build/

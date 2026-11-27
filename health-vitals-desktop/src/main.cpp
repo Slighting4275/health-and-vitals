@@ -6,7 +6,6 @@
 //   health-vitals --theme light|dark  force a theme for this run
 
 #include "core/database.h"
-#include "core/paths.h"
 #include "ui/mainwindow.h"
 #include "ui/theme.h"
 #include "ui/widgets.h"
@@ -45,7 +44,6 @@ int main(int argc, char **argv)
     QApplication::setFont(font);
     QApplication::setWindowIcon(hv::ui::assetIcon(QStringLiteral("health_vitals_icon.png")));
 
-    const QString migrated = args.isSet(database) ? QString() : hv::paths::migrateLegacyFiles();
     hv::Database db(args.value(database));
     if (!db.isOpen()) {
         QMessageBox::critical(nullptr, QStringLiteral("Health & Vitals"),
@@ -64,8 +62,6 @@ int main(int argc, char **argv)
         if (wh.size() == 2)
             window.resize(wh[0].toInt(), wh[1].toInt());
     }
-    if (!migrated.isEmpty())
-        window.showNotice(QStringLiteral("Copied your %1 from the previous version's folder. The originals were left in place.").arg(migrated));
 
     if (args.isSet(screenshot)) {
         window.show();

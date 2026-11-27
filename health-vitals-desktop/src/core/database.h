@@ -68,7 +68,7 @@ struct Reminder {
 class Database {
 public:
     // Opens (and creates) the database. An empty path opens the default
-    // location, migrating the old health-vitals file by copying it once.
+    // location, ~/.local/share/health-vitals/health_vitals.db.
     explicit Database(const QString &path = QString());
     ~Database();
     Database(const Database &) = delete;
